@@ -1,0 +1,94 @@
+CIF User Requirements Specification
+===================================
+
+Version: ISO 25065:2019
+Created: 2025-12-06 19:25:46
+Updated: 2025-12-06 19:25:46
+
+1. Interactive System
+---------------------
+ID: immigration_kiosk
+Name: Automated Entry Checking and Authorization Kiosk
+Type: kiosk
+Version: 2.1
+Description: Automated immigration processing system for border control
+
+2. Constraints
+-------------
+1. [budget] Only 20 kiosks have been authorized for each international airport in the country
+2. [legal] The given legal requirements to enter the country are the same whichever means of entry is being taken
+3. [technical] Users must have a valid passport or national identity card with biometric information
+
+3. Context of Use
+-----------------
+Reference: Context of use for immigration processing, Version 7.4
+
+4. Goals and Tasks
+------------------
+1. Goal: The traveller has entered the country
+   Description: Complete immigration process successfully
+  1. Task: Complete the immigration process using the automated entry checking and authorization process
+     User Groups: [air_passengers]
+     Preconditions: [User is 16 years or older User has valid passport User has entitlement to enter the country]
+    1. Task: Identify whether eligible to use the automated entry checking and authorization system
+    2. Task: Locate an available kiosk
+    3. Task: Identify which activities to be carried out
+    4. Task: Provide information contained in passport
+    5. Task: Get your face recognized correctly
+    6. Task: Receive confirmation that authorization was granted or that manual checking is required
+    7. Task: Proceed to country or to border protection officer
+
+5. User Requirements
+--------------------
+  Task 1: Complete the immigration process using the automated entry checking and authorization process
+    1. [use_related_quality] 95% of all users shall be able to successfully complete the authorization process without assistance
+       Status: accepted
+    2. [use_related_quality] When the user is in front of an available kiosk, the user shall be able to complete the authorization process in 2 minutes on average
+       Status: accepted
+    Task 1: Identify whether eligible to use the automated entry checking and authorization system
+      1. [user_system_interaction] With the system, the user shall be able to recognize that the automated entry checking and authorization kiosk is present, once having reached the immigration hall
+         Status: implemented
+      2. [use_related_quality] at least 95% of eligible users shall recognize that they are eligible to use the automated system, once having reached the immigration hall
+         Status: implemented
+    Task 2: Locate an available kiosk
+      1. [user_system_interaction] With the system, the user shall be able to recognize whether it is ready for use or not (for each available kiosk)
+         Status: accepted
+    Task 3: Identify which activities to be carried out
+      1. [user_system_interaction] With the system, the user shall be able to recognize which activity needs to be performed next
+         Status: accepted
+    Task 4: Provide information contained in passport
+      1. [user_system_interaction] With the system, the user shall be able to recognize how to place the passport, so it can be read by the system
+         Status: implemented
+      2. [user_system_interaction] With the system, the user shall be able to input the passport, so it can be read by the system
+         Status: implemented
+      3. [use_related_quality] 95% of users shall correctly insert their passport within 15 seconds
+         Status: implemented
+    Task 5: Get your face recognized correctly
+      1. [user_system_interaction] With the system, the user shall be able to recognize how to position himself to initiate the facial recognition
+         Status: accepted
+      2. [user_system_interaction] With the system, the user shall be able to input positioning to initiate the facial recognition
+         Status: accepted
+      3. [use_related_quality] 95% of users shall correctly position themselves within 10 seconds
+         Status: accepted
+    Task 6: Receive confirmation that authorization was granted or that manual checking is required
+      1. [user_system_interaction] With the system, the user shall be able to receive record confirming that the process has been successfully completed or that manual checking is required
+         Status: accepted
+      2. [user_system_interaction] With the system, the user shall be able to recognize what to do next (if authorization is not granted by the system)
+         Status: accepted
+      3. [user_system_interaction] With the system, the user shall be able to recognize how to proceed to the country (if authorization is granted)
+         Status: accepted
+
+6. Design Guidance
+------------------
+1. Ergonomics of human-system interaction — Part 110: Dialogue principles (ISO 9241-110)
+   Type: standard
+   Description: Principles for designing dialogue between user and system
+
+2. Ergonomics of human-system interaction — Part 112: Principles for the presentation of information (ISO 9241-112)
+   Type: standard
+   Description: Guidelines for presenting information to users
+
+3. Ergonomics of human-system interaction — Part 171: Guidance on software accessibility (ISO 9241-171)
+   Type: standard
+   Description: Accessibility guidelines for interactive systems
+

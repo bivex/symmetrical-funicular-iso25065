@@ -1,0 +1,157 @@
+cif:
+    version: ISO 25065:2019
+    created_at: 2025-12-06T19:25:46.1422953+02:00
+    updated_at: 2025-12-06T19:25:46.1422953+02:00
+interactive_system:
+    id: immigration_kiosk
+    name: Automated Entry Checking and Authorization Kiosk
+    type: kiosk
+    version: "2.1"
+    description: Automated immigration processing system for border control
+    predecessors:
+        - id: legacy_system
+          name: Manual Immigration Processing
+          version: "1.0"
+constraints:
+    - id: constraint_1
+      type: budget
+      description: Only 20 kiosks have been authorized for each international airport in the country
+    - id: constraint_2
+      type: legal
+      description: The given legal requirements to enter the country are the same whichever means of entry is being taken
+    - id: constraint_3
+      type: technical
+      description: Users must have a valid passport or national identity card with biometric information
+context_of_use_ref: Context of use for immigration processing, Version 7.4
+goals_and_tasks:
+    - id: goal_1
+      name: The traveller has entered the country
+      description: Complete immigration process successfully
+      tasks:
+        - id: task_1
+          name: Complete the immigration process using the automated entry checking and authorization process
+          preconditions:
+            - User is 16 years or older
+            - User has valid passport
+            - User has entitlement to enter the country
+          user_groups:
+            - air_passengers
+          sub_tasks:
+            - id: task_1_1
+              name: Identify whether eligible to use the automated entry checking and authorization system
+            - id: task_1_2
+              name: Locate an available kiosk
+            - id: task_1_3
+              name: Identify which activities to be carried out
+            - id: task_1_4
+              name: Provide information contained in passport
+            - id: task_1_5
+              name: Get your face recognized correctly
+            - id: task_1_6
+              name: Receive confirmation that authorization was granted or that manual checking is required
+            - id: task_1_7
+              name: Proceed to country or to border protection officer
+user_requirements:
+    - id: u-qr1
+      type: use_related_quality
+      statement: With the immigration processing system, the average time that air passengers take to pass through immigration shall be half the average time taken currently
+      status: accepted
+    - id: u-qr2
+      type: use_related_quality
+      statement: With the immigration processing system, arriving passengers shall experience screening at current levels of security and safety
+      status: accepted
+    - id: u-qr3
+      type: use_related_quality
+      statement: The immigration processing system shall be accessible to the widest possible range of users (including people in wheelchairs and persons with smaller stature)
+      status: accepted
+    - id: u-qr1_1
+      type: use_related_quality
+      statement: 95% of all users shall be able to successfully complete the authorization process without assistance
+      task_id: task_1
+      status: accepted
+    - id: u-qr1_2
+      type: use_related_quality
+      statement: When the user is in front of an available kiosk, the user shall be able to complete the authorization process in 2 minutes on average
+      task_id: task_1
+      status: accepted
+    - id: u-ir1_1_1
+      type: user_system_interaction
+      statement: With the system, the user shall be able to recognize that the automated entry checking and authorization kiosk is present, once having reached the immigration hall
+      task_id: task_1_1
+      status: implemented
+    - id: u-qr1_1_1
+      type: use_related_quality
+      statement: at least 95% of eligible users shall recognize that they are eligible to use the automated system, once having reached the immigration hall
+      task_id: task_1_1
+      status: implemented
+    - id: u-ir1_2_1
+      type: user_system_interaction
+      statement: With the system, the user shall be able to recognize whether it is ready for use or not (for each available kiosk)
+      task_id: task_1_2
+      status: accepted
+    - id: u-ir1_3_1
+      type: user_system_interaction
+      statement: With the system, the user shall be able to recognize which activity needs to be performed next
+      task_id: task_1_3
+      status: accepted
+    - id: u-ir1_4_1
+      type: user_system_interaction
+      statement: With the system, the user shall be able to recognize how to place the passport, so it can be read by the system
+      task_id: task_1_4
+      status: implemented
+    - id: u-ir1_4_2
+      type: user_system_interaction
+      statement: With the system, the user shall be able to input the passport, so it can be read by the system
+      task_id: task_1_4
+      status: implemented
+    - id: u-qr1_4_1
+      type: use_related_quality
+      statement: 95% of users shall correctly insert their passport within 15 seconds
+      task_id: task_1_4
+      status: implemented
+    - id: u-ir1_5_1
+      type: user_system_interaction
+      statement: With the system, the user shall be able to recognize how to position himself to initiate the facial recognition
+      task_id: task_1_5
+      status: accepted
+    - id: u-ir1_5_2
+      type: user_system_interaction
+      statement: With the system, the user shall be able to input positioning to initiate the facial recognition
+      task_id: task_1_5
+      status: accepted
+    - id: u-qr1_5_3
+      type: use_related_quality
+      statement: 95% of users shall correctly position themselves within 10 seconds
+      task_id: task_1_5
+      status: accepted
+    - id: u-ir1_6_1
+      type: user_system_interaction
+      statement: With the system, the user shall be able to receive record confirming that the process has been successfully completed or that manual checking is required
+      task_id: task_1_6
+      status: accepted
+    - id: u-ir1_6_2
+      type: user_system_interaction
+      statement: With the system, the user shall be able to recognize what to do next (if authorization is not granted by the system)
+      task_id: task_1_6
+      status: accepted
+    - id: u-ir1_6_3
+      type: user_system_interaction
+      statement: With the system, the user shall be able to recognize how to proceed to the country (if authorization is granted)
+      task_id: task_1_6
+      status: accepted
+design_guidance:
+    - id: guidance_1
+      title: 'Ergonomics of human-system interaction — Part 110: Dialogue principles'
+      source: ISO 9241-110
+      type: standard
+      description: Principles for designing dialogue between user and system
+    - id: guidance_2
+      title: 'Ergonomics of human-system interaction — Part 112: Principles for the presentation of information'
+      source: ISO 9241-112
+      type: standard
+      description: Guidelines for presenting information to users
+    - id: guidance_3
+      title: 'Ergonomics of human-system interaction — Part 171: Guidance on software accessibility'
+      source: ISO 9241-171
+      type: standard
+      description: Accessibility guidelines for interactive systems
